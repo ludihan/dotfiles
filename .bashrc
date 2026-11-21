@@ -67,3 +67,8 @@ va() {
 # alias vd=deactivate
 
 alias activate-idf="source '/home/ludihan/.espressif/tools/activate_idf_v6.1.sh'"
+. "$HOME/.cargo/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/ludihan/.local/bin:$PATH"
