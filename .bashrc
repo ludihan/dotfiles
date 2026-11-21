@@ -26,7 +26,6 @@ unset rc
 
 alias d='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 alias docker-nuke='docker stop $(docker ps -aq) 2>/dev/null; docker system prune -a --volumes -f'
-alias server='ssh 192.168.2.174'
 
 export EDITOR="nvim"
 export VISUAL="nvim"
@@ -68,14 +67,3 @@ va() {
 # alias vd=deactivate
 
 alias activate-idf="source '/home/ludihan/.espressif/tools/activate_idf_v6.1.sh'"
-
-# bun
-export BUN_INSTALL="$HOME/.local/share/reflex/bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-
-# Added by Antigravity CLI installer
-export PATH="/home/ludihan/.local/bin:$PATH"
-
-# opencode
-export PATH=/home/ludihan/.opencode/bin:$PATH
