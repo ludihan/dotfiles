@@ -104,12 +104,14 @@ vim.keymap.set('n', '<A-0>', '<cmd>tabn 10<cr>')
 --vim.keymap.set("i", "{<CR>", "{<CR>}<Esc>O")
 -- vim.keymap.set("i", "{;<CR>", "{<CR>};<Esc>O<Tab>")
 
-local builtin = require("telescope.builtin")
-vim.keymap.set("n", "<leader>f", builtin.find_files)
-vim.keymap.set("n", "<leader>g", builtin.live_grep)
-vim.keymap.set("n", "<leader>b", builtin.buffers)
-vim.keymap.set("n", "<leader>z", builtin.help_tags)
-vim.keymap.set("n", "<leader>h", builtin.diagnostics)
+local function tb(name)
+    return function() require("telescope.builtin")[name]() end
+end
+vim.keymap.set("n", "<leader>f", tb("find_files"))
+vim.keymap.set("n", "<leader>g", tb("live_grep"))
+vim.keymap.set("n", "<leader>b", tb("buffers"))
+vim.keymap.set("n", "<leader>z", tb("help_tags"))
+vim.keymap.set("n", "<leader>h", tb("diagnostics"))
 
 vim.keymap.set("n", "-", "<CMD>Oil<CR>")
 
@@ -117,3 +119,10 @@ vim.keymap.set("n", "-", "<CMD>Oil<CR>")
 vim.keymap.set('n', '<C-i>', '<C-i>', { noremap = true })
 
 vim.keymap.set("n", "<A-r>", function() require('neogit').open() end)
+
+-- Clear search highlight
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+-- Buffer diagnostics to location list
+vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist)
+-- Update plugins
+vim.api.nvim_create_user_command("PackUpdate", function() vim.pack.update() end, {})

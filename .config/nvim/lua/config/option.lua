@@ -54,3 +54,22 @@ vim.opt.guicursor = "i:block"
 
 vim.g.omni_sql_no_default_maps = 1
 vim.opt.completeopt = { "menuone", "popup", "noinsert" }
+
+-- Robustness / quality of life
+vim.opt.undofile = true
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.inccommand = "split"
+vim.opt.confirm = true
+vim.opt.autoread = true
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevelstart = 99
+vim.opt.shortmess:append("c")
+vim.opt.breakindent = true
+vim.opt.smoothscroll = true
+vim.opt.jumpoptions = "view"
+if vim.fn.executable("rg") == 1 then
+    vim.opt.grepprg = "rg --vimgrep --smart-case"
+    vim.opt.grepformat = "%f:%l:%c:%m"
+end
