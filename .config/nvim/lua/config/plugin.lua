@@ -18,6 +18,7 @@ local ok_pack, pack_err = pcall(vim.pack.add, {
     'https://github.com/NeogitOrg/neogit',
     'https://github.com/stevearc/conform.nvim',
     'https://github.com/lewis6991/gitsigns.nvim',
+    'https://github.com/folke/which-key.nvim',
     'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim',
 })
 if not ok_pack then
@@ -75,10 +76,11 @@ util.setup("snacks", {
     bigfile = { enabled = true }
 })
 
-util.setup("oil")
+util.setup("oil", { columns = {} }) -- no icons
 
 util.setup("telescope", {
     defaults = {
+        disable_devicons = true,
         border = false,
         layout_config = {
             width = { padding = 0 },
@@ -91,6 +93,8 @@ util.setup("telescope", {
         layout_strategy = "bottom_pane",
     },
 })
+
+util.setup("neogit", { graph_style = "ascii" })
 
 util.setup("toggleterm", {
     direction = "tab",

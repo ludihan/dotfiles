@@ -5,7 +5,7 @@ end
 -- Load each module independently so one failure cannot take down the rest.
 local mods = {
     "plugin", "treesitter", "option", "keymap", "autocmd",
-    "lsp", "indent", "devtools", "doctor", "ui",
+    "lsp", "indent", "devtools", "doctor", "ui", "whichkey",
 }
 for _, m in ipairs(mods) do
     local ok, err = pcall(require, "config." .. m)
