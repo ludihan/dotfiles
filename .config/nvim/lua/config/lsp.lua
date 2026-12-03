@@ -23,10 +23,10 @@ util.setup("mason-lspconfig", {
         "eslint",
         "tombi",
         "templ",
-        "ts_ls",
+        "vtsls",
         -- "elixirls",
         -- "erlangls",
-        -- "vue_ls",
+        "vue_ls",
         "svelte",
         "bashls",
         "jsonls",
@@ -42,6 +42,7 @@ util.setup("mason-lspconfig", {
         -- "omnisharp"
         -- 'metals'
     },
+    automatic_enable = { exclude = { "ts_ls" } },
 })
 
 -- Python env detection: $VIRTUAL_ENV, then .venv/venv/env walking up from the
