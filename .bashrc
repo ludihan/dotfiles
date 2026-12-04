@@ -72,3 +72,5 @@ alias activate-idf="source '/home/ludihan/.espressif/tools/activate_idf_v6.1.sh'
 
 # Added by Antigravity CLI installer
 export PATH="/home/ludihan/.local/bin:$PATH"
+
+alias work-done='for d in *; do (cd $d && echo "<<<<<$d>>>>>" && git status -s); done'
