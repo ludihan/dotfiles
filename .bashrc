@@ -27,8 +27,8 @@ unset rc
 alias d='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 alias docker-nuke='docker stop $(docker ps -aq) 2>/dev/null; docker system prune -a --volumes -f'
 
-export EDITOR="nvim"
-export VISUAL="nvim"
+# export EDITOR="nvim"
+# export VISUAL="nvim"
 
 export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
