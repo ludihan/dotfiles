@@ -1,6 +1,18 @@
 theme = "adwaita-dark"
+
 [editor]
 line-number = "relative"
 bufferline = "always"
+
+[keys.normal]
+C-c = "normal_mode"
+"C-/" = "toggle_comments"
+"C-_" = "toggle_comments"
+
+[keys.select]
+C-c = "normal_mode"
+"C-/" = "toggle_comments"
+"C-_" = "toggle_comments"
+
 [keys.insert]
 C-c = "normal_mode"
