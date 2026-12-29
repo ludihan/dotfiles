@@ -6,6 +6,7 @@ end
 local mods = {
     "plugin", "treesitter", "option", "keymap", "autocmd",
     "lsp", "indent", "devtools", "doctor", "ui", "whichkey",
+    "minifiles", -- trial alongside oil.nvim; remove + delete lua/config/minifiles.lua to uninstall
 }
 for _, m in ipairs(mods) do
     local ok, err = pcall(require, "config." .. m)
